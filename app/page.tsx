@@ -4,6 +4,7 @@ import { useState } from "react";
 import FileUploader from "@/components/FileUploader";
 import AnalysisResults from "@/components/AnalysisResults";
 import api, { AnalysisReport } from "@/lib/api";
+import RecentDocuments from "@/components/RecentDocuments";
 
 export default function Home() {
   const [result, setResult] = useState<AnalysisReport | null>(null);
@@ -117,6 +118,7 @@ export default function Home() {
           </div>
         )}
       </div>
+      <RecentDocuments />
     </div>
   );
 }
