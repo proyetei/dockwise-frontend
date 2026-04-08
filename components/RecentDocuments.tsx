@@ -25,10 +25,20 @@ export default function RecentDocuments() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [docs, setDocs] = useState<AnalysisReport[]>([]);
 
+  const syncAuth = () => {
+    const loggedIn = auth.isLoggedIn();
+    setIsLoggedIn(loggedIn);
+    if (loggedIn) {
+      api.getUserHistory(6).then(setDocs).catch(() => {});
+    } else {
+      setDocs([]);
+    }
+  };
+
   useEffect(() => {
-    if (!auth.isLoggedIn()) return;
-    setIsLoggedIn(true);
-    api.getUserHistory(6).then(setDocs).catch(() => {});
+    syncAuth();
+    window.addEventListener("authchange", syncAuth);
+    return () => window.removeEventListener("authchange", syncAuth);
   }, []);
 
   if (!isLoggedIn) {
@@ -56,14 +66,14 @@ export default function RecentDocuments() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-12">
       <div className="bg-gray-900/60 border border-gray-700/50 rounded-xl p-6">
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-white font-semibold text-lg">Recent Documents</h2>
           <button className="text-blue-400 hover:text-blue-300 text-sm font-medium transition-colors">
             View All →
           </button>
-        </div>
+        </div>x
 
         <div className="flex flex-wrap gap-4">
           {docs.map((doc) => (

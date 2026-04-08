@@ -31,6 +31,7 @@ export default function AuthButton() {
     try {
       const result = await api.googleLogin(credentialResponse.credential);
       setUser(result);
+      window.dispatchEvent(new Event("authchange"));
     } catch (err) {
       console.error("Google sign-in failed:", err);
     }
@@ -40,6 +41,7 @@ export default function AuthButton() {
     googleLogout();
     api.logout();
     setUser(null);
+    window.dispatchEvent(new Event("authchange"));
   };
 
   if (user) {
