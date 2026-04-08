@@ -30,7 +30,19 @@ export default function RecentDocuments() {
     api.getUserHistory(6).then(setDocs).catch(() => {});
   }, []);
 
-  if (!isLoggedIn || docs.length === 0) return null;
+  if (!isLoggedIn) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div className="bg-gray-900/60 border border-gray-700/50 rounded-xl p-6 text-center">
+          <p className="text-gray-400 text-sm">
+            Please login to store your dockerfiles and view your past dockerfiles
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (docs.length === 0) return null;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
