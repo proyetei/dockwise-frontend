@@ -3,10 +3,10 @@
 import { useState } from "react";
 import FileUploader from "@/components/FileUploader";
 import AnalysisResults from "@/components/AnalysisResults";
-import api, { AnalysisResult } from "@/lib/api";
+import api, { AnalysisReport } from "@/lib/api";
 
 export default function Home() {
-  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [result, setResult] = useState<AnalysisReport | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
