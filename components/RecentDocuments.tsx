@@ -42,7 +42,17 @@ export default function RecentDocuments() {
     );
   }
 
-  if (docs.length === 0) return null;
+  if (docs.length === 0) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div className="bg-gray-900/60 border border-gray-700/50 rounded-xl p-6 text-center">
+          <p className="text-gray-400 text-sm">
+            No past files, please upload Dockerfile now
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
