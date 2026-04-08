@@ -43,7 +43,7 @@ export default function ResultPage({ params }: { params: Promise<{ id: string }>
         >
           ← Back
         </button>
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+        <div className="animate-fade-in-up animation-delay-100 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
           <AnalysisResults result={result} />
         </div>
       </div>

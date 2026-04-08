@@ -38,7 +38,7 @@ export default function Home() {
         {!result ? (
           <>
             {/* Hero Section */}
-            <div className="text-center mb-12">
+            <div className="text-center mb-12 animate-fade-in">
               <h2 className="text-4xl font-bold text-gray-900 dark:text-blue-200 mb-4">
                 Stop shipping lazy Dockerfiles
               </h2>
@@ -50,13 +50,13 @@ export default function Home() {
 
             {/* Error Message */}
             {error && (
-              <div className="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-600 p-4 rounded mb-6">
+              <div className="animate-fade-in bg-red-50 dark:bg-red-900/20 border-l-4 border-red-600 p-4 rounded mb-6">
                 <p className="text-red-800 dark:text-red-200">{error}</p>
               </div>
             )}
 
             {/* Upload Section */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+            <div className="animate-fade-in-up animation-delay-100 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
               <FileUploader onUpload={handleUpload} isLoading={isLoading} />
             </div>
 
@@ -68,27 +68,31 @@ export default function Home() {
                   icon: "🔒",
                   description:
                     "Detect vulnerabilities and security best practices",
+                  delay: "animation-delay-200",
                 },
                 {
                   title: "Performance",
                   icon: "⚡",
                   description:
                     "Optimize image build times and runtime efficiency",
+                  delay: "animation-delay-300",
                 },
                 {
                   title: "Size",
                   icon: "📦",
                   description: "Reduce image size and storage overhead",
+                  delay: "animation-delay-400",
                 },
                 {
                   title: "Maintainability",
                   icon: "🔧",
                   description: "Follow Docker best practices and standards",
+                  delay: "animation-delay-500",
                 },
               ].map((feature) => (
                 <div
                   key={feature.title}
-                  className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700"
+                  className={`animate-fade-in-up ${feature.delay} bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700`}
                 >
                   <p className="text-4xl mb-3">{feature.icon}</p>
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
@@ -103,7 +107,7 @@ export default function Home() {
             <RecentDocuments />
           </>
         ) : (
-          <div className="space-y-8">
+          <div className="space-y-8 animate-fade-in">
             {/* Back Button */}
             <button
               onClick={handleReset}
@@ -113,7 +117,7 @@ export default function Home() {
             </button>
 
             {/* Results */}
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+            <div className="animate-fade-in-up animation-delay-100 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
               <AnalysisResults result={result!} />
             </div>
           </div>
