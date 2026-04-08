@@ -1,65 +1,122 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import FileUploader from "@/components/FileUploader";
+import AnalysisResults from "@/components/AnalysisResults";
+import api, { AnalysisResult } from "@/lib/api";
 
 export default function Home() {
+  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleUpload = async (content: string, fileName: string) => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const analysisResult = await api.analyzeDockerfile(content);
+      setResult(analysisResult);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to analyze Dockerfile"
+      );
+      console.error("Analysis error:", err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleReset = () => {
+    setResult(null);
+    setError(null);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen bg-gradient-to-br bg-slate-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {!result ? (
+          <div className="space-y-8">
+            {/* Hero Section */}
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold text-gray-900 dark:text-blue-200 mb-4">
+                Stop shipping lazy Dockerfiles
+              </h2>
+              <p className="text-l text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Get actionable insights on security, performance, size, and
+                maintainability. Dockwise runs 15 battle-tested rules against your Dockerfile, catching bloat, security gaps, and inefficiencies before they hit production.
+              </p>
+            </div>
+
+            {/* Error Message */}
+            {error && (
+              <div className="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-600 p-4 rounded mb-6">
+                <p className="text-red-800 dark:text-red-200">{error}</p>
+              </div>
+            )}
+
+            {/* Upload Section */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+              <FileUploader onUpload={handleUpload} isLoading={isLoading} />
+            </div>
+
+            {/* Features */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+              {[
+                {
+                  title: "Security",
+                  icon: "🔒",
+                  description:
+                    "Detect vulnerabilities and security best practices",
+                },
+                {
+                  title: "Performance",
+                  icon: "⚡",
+                  description:
+                    "Optimize image build times and runtime efficiency",
+                },
+                {
+                  title: "Size",
+                  icon: "📦",
+                  description: "Reduce image size and storage overhead",
+                },
+                {
+                  title: "Maintainability",
+                  icon: "🔧",
+                  description: "Follow Docker best practices and standards",
+                },
+              ].map((feature) => (
+                <div
+                  key={feature.title}
+                  className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700"
+                >
+                  <p className="text-4xl mb-3">{feature.icon}</p>
+                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-8">
+            {/* Back Button */}
+            <button
+              onClick={handleReset}
+              className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium flex items-center gap-2"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+              ← Back to Upload
+            </button>
+
+            {/* Results */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+              <AnalysisResults result={result} />
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
