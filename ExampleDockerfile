@@ -1,0 +1,15 @@
+FROM ubuntu:latest
+
+RUN apt-get update
+RUN apt-get install -y curl wget python3 pip git
+
+COPY . /app
+WORKDIR /app
+
+RUN pip install -r requirements.txt
+
+RUN useradd -m appuser
+USER appuser
+
+EXPOSE 8000
+CMD ["python3", "app.py"]
