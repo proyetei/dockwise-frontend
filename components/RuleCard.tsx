@@ -1,6 +1,6 @@
 "use client";
 
-import { RuleViolation, Severity } from "@/lib/api";
+import { RuleViolation, Severity, getCategoryName } from "@/lib/api";
 import { useState } from "react";
 import { categoryBorderColors } from "@/lib/utils";
 
@@ -19,7 +19,7 @@ export default function RuleCard({ violation }: RuleCardProps) {
 
   return (
     <div
-      className={`border rounded-lg p-4 bg-white dark:bg-gray-800 transition-all ${categoryBorderColors[violation.category as keyof typeof categoryBorderColors]}`}
+      className={`border rounded-lg p-4 bg-white dark:bg-gray-800 transition-all ${categoryBorderColors[getCategoryName(violation.category) as keyof typeof categoryBorderColors]}`}
     >
       <div
         onClick={() => setExpanded(!expanded)}
