@@ -36,7 +36,7 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br bg-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {!result ? (
-          <div className="space-y-8">
+          <>
             {/* Hero Section */}
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-gray-900 dark:text-blue-200 mb-4">
@@ -100,7 +100,8 @@ export default function Home() {
                 </div>
               ))}
             </div>
-          </div>
+            <RecentDocuments />
+          </>
         ) : (
           <div className="space-y-8">
             {/* Back Button */}
@@ -113,12 +114,11 @@ export default function Home() {
 
             {/* Results */}
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
-              <AnalysisResults result={result} />
+              <AnalysisResults result={result!} />
             </div>
           </div>
         )}
       </div>
-      <RecentDocuments />
     </div>
   );
 }

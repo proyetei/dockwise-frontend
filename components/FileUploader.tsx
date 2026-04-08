@@ -86,7 +86,6 @@ export default function FileUploader({
         <input
           type="file"
           id="file-upload"
-          accept=".dockerfile,text/plain"
           onChange={handleChange}
           className="hidden"
           disabled={isLoading}
