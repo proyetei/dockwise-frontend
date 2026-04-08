@@ -17,7 +17,7 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
     <div className="space-y-8">
       {/* Overall Score */}
       <div className={`rounded-lg p-8 text-white bg-gradient-to-r ${categoryBgColors[result.scoreBreakdown.security >= 70 ? "Security" : "Performance"]}`}>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex flex-row items-start justify-between gap-8">
           <div className="flex-1">
             <p className="text-sm font-medium opacity-90">Overall Score</p>
             <p className="text-6xl font-bold mt-4 mb-2">{result.overallScore}</p>
