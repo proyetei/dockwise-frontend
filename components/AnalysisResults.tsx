@@ -1,6 +1,6 @@
 "use client";
 
-import { AnalysisReport, RuleViolation, Severity, RuleCategory } from "@/lib/api";
+import { AnalysisReport, RuleViolation, Severity, RuleCategory, getCategoryName } from "@/lib/api";
 import { categoryBgColors } from "@/lib/utils";
 import RuleCard from "./RuleCard";
 import CategoryScore from "./CategoryScore";
@@ -17,34 +17,31 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
     <div className="space-y-8">
       {/* Overall Score */}
       <div className={`rounded-lg p-8 text-white bg-gradient-to-r ${categoryBgColors[result.scoreBreakdown.security >= 70 ? "Security" : "Performance"]}`}>
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex-1">
             <p className="text-sm font-medium opacity-90">Overall Score</p>
-            <p className="text-5xl font-bold mt-2">{result.overallScore}</p>
-            <p className="text-sm opacity-75 mt-2">
-              Grade: <strong>{result.grade}</strong> • {result.violationSummary.total}{" "}
-              violations
+            <p className="text-6xl font-bold mt-4 mb-2">{result.overallScore}</p>
+            <p className="text-sm opacity-75">
+              Grade: <strong className="text-lg">{result.grade}</strong> • {result.violationSummary.total} violations
             </p>
           </div>
-          <div className="text-right">
-            <div className="inline-block">
-              <svg
-                className="w-24 h-24"
-                viewBox="0 0 100 100"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="45"
-                  strokeDasharray={`${(result.overallScore / 100) * 283} 283`}
-                  className="transition-all"
-                />
-              </svg>
-              <p className="text-xs opacity-75 -mt-8">Score</p>
-            </div>
+          <div className="flex-shrink-0">
+            <svg
+              className="w-32 h-32"
+              viewBox="0 0 100 100"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <circle
+                cx="50"
+                cy="50"
+                r="45"
+                strokeDasharray={`${(result.overallScore / 100) * 283} 283`}
+                className="transition-all"
+              />
+            </svg>
+            <p className="text-xs opacity-75 text-center -mt-4">Score</p>
           </div>
         </div>
       </div>
@@ -76,7 +73,7 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
       {/* Violations by Category */}
       <div className="space-y-8">
         {Object.values(RuleCategory).map((category) => {
-          const categoryViolations = result.violations.filter((v) => v.category === category);
+          const categoryViolations = result.violations.filter((v) => getCategoryName(v.category) === category);
           if (categoryViolations.length === 0) return null;
 
           return (

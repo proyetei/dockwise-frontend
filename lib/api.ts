@@ -54,7 +54,18 @@ export interface RuleViolation {
   lineNumber: number;
   offendingText: string | null;
   severity: Severity;
-  category: RuleCategory;
+    category: number;
+}
+
+export function getCategoryName(categoryNum: number): RuleCategory {
+  const categories = [
+    RuleCategory.Security,
+    RuleCategory.Performance,
+    RuleCategory.Size,
+    RuleCategory.Maintainability,
+  ];
+  return categories[categoryNum] || RuleCategory.Security;
+
 }
 
 export interface AnalysisReport {
