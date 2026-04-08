@@ -17,32 +17,12 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
     <div className="space-y-8">
       {/* Overall Score */}
       <div className={`rounded-lg p-8 text-white bg-gradient-to-r ${categoryBgColors[result.scoreBreakdown.security >= 70 ? "Security" : "Performance"]}`}>
-          <div className="flex flex-row items-start justify-between gap-8">
-          <div className="flex-1">
-            <p className="text-sm font-medium opacity-90">Overall Score</p>
-            <p className="text-6xl font-bold mt-4 mb-2">{result.overallScore}</p>
-            <p className="text-sm opacity-75">
-              Grade: <strong className="text-lg">{result.grade}</strong> • {result.violationSummary.total} violations
-            </p>
-          </div>
-          <div className="flex-shrink-0">
-            <svg
-              className="w-32 h-32"
-              viewBox="0 0 100 100"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle
-                cx="50"
-                cy="50"
-                r="45"
-                strokeDasharray={`${(result.overallScore / 100) * 283} 283`}
-                className="transition-all"
-              />
-            </svg>
-            <p className="text-xs opacity-75 text-center -mt-4">Score</p>
-          </div>
+        <div>
+          <p className="text-sm font-medium opacity-90">Overall Score</p>
+          <p className="text-6xl font-bold mt-4 mb-2">{result.overallScore}</p>
+          <p className="text-sm opacity-75">
+            Grade: <strong className="text-lg">{result.grade}</strong> • {result.violationSummary.total} violations
+          </p>
         </div>
       </div>
 

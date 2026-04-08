@@ -90,7 +90,7 @@ class DockwiseAPI {
     this.sessionId = this.getOrCreateSessionId();
 
     this.client = axios.create({
-      baseURL: baseURL || process.env.NEXT_PUBLIC_API_URL,
+      baseURL: baseURL || (typeof window !== "undefined" ? "" : process.env.NEXT_PUBLIC_API_URL),
       headers: {
         "Content-Type": "application/json",
       },
