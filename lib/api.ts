@@ -54,7 +54,7 @@ export interface RuleViolation {
   lineNumber: number;
   offendingText: string | null;
   severity: Severity;
-    category: number;
+  category: number;
 }
 
 export function getCategoryName(categoryNum: number): RuleCategory {
@@ -65,7 +65,6 @@ export function getCategoryName(categoryNum: number): RuleCategory {
     RuleCategory.Maintainability,
   ];
   return categories[categoryNum] || RuleCategory.Security;
-
 }
 
 export interface AnalysisReport {
@@ -82,6 +81,30 @@ export interface AnalysisReport {
   stageCount: number;
 }
 
+export interface AuthResponse {
+  token: string;
+  email: string;
+  userId: string;
+  expiresAt: string;
+}
+
+const TOKEN_KEY = "dockwise-token";
+const SESSION_KEY = "dockwise-session-id";
+
+export const auth = {
+  getToken: (): string | null =>
+    typeof window !== "undefined" ? localStorage.getItem(TOKEN_KEY) : null,
+
+  setToken: (token: string) =>
+    localStorage.setItem(TOKEN_KEY, token),
+
+  clearToken: () =>
+    localStorage.removeItem(TOKEN_KEY),
+
+  isLoggedIn: (): boolean =>
+    auth.getToken() !== null,
+};
+
 class DockwiseAPI {
   private client: AxiosInstance;
   private sessionId: string;
@@ -95,16 +118,23 @@ class DockwiseAPI {
         "Content-Type": "application/json",
       },
     });
+
+    // Attach JWT to every request if present
+    this.client.interceptors.request.use((config) => {
+      const token = auth.getToken();
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+      return config;
+    });
   }
 
   private getOrCreateSessionId(): string {
-    if (typeof window === "undefined") {
-      return "";
-    }
-    let sessionId = localStorage.getItem("dockwise-session-id");
+    if (typeof window === "undefined") return "";
+    let sessionId = localStorage.getItem(SESSION_KEY);
     if (!sessionId) {
       sessionId = this.generateUUID();
-      localStorage.setItem("dockwise-session-id", sessionId);
+      localStorage.setItem(SESSION_KEY, sessionId);
     }
     return sessionId;
   }
@@ -116,6 +146,32 @@ class DockwiseAPI {
       return v.toString(16);
     });
   }
+
+  // ── Auth ──────────────────────────────────────────────────────────────────
+
+  async googleLogin(idToken: string): Promise<AuthResponse> {
+    const response = await this.client.post<AuthResponse>("/api/auth/google", { idToken });
+    auth.setToken(response.data.token);
+    return response.data;
+  }
+
+  async register(email: string, password: string): Promise<AuthResponse> {
+    const response = await this.client.post<AuthResponse>("/api/auth/register", { email, password });
+    auth.setToken(response.data.token);
+    return response.data;
+  }
+
+  async login(email: string, password: string): Promise<AuthResponse> {
+    const response = await this.client.post<AuthResponse>("/api/auth/login", { email, password });
+    auth.setToken(response.data.token);
+    return response.data;
+  }
+
+  logout() {
+    auth.clearToken();
+  }
+
+  // ── Analysis ──────────────────────────────────────────────────────────────
 
   async analyzeDockerfile(dockerfileContent: string): Promise<AnalysisReport> {
     const response = await this.client.post<AnalysisReport>(
@@ -132,10 +188,15 @@ class DockwiseAPI {
     return response.data;
   }
 
-  async getAnalysisById(id: string): Promise<AnalysisReport> {
-    const response = await this.client.get<AnalysisReport>(
-      `/api/analysis/${id}`
+  async getUserHistory(limit = 20): Promise<AnalysisReport[]> {
+    const response = await this.client.get<AnalysisReport[]>(
+      `/api/analysis/user?limit=${limit}`
     );
+    return response.data;
+  }
+
+  async getAnalysisById(id: string): Promise<AnalysisReport> {
+    const response = await this.client.get<AnalysisReport>(`/api/analysis/${id}`);
     return response.data;
   }
 }
