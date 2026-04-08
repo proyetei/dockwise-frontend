@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import api, { auth, AnalysisReport } from "@/lib/api";
 
 function timeAgo(dateStr: string): string {
@@ -32,7 +33,7 @@ export default function RecentDocuments() {
 
   if (!isLoggedIn) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-12">
         <div className="bg-gray-900/60 border border-gray-700/50 rounded-xl p-6 text-center">
           <p className="text-gray-400 text-sm">
             Please login to store your dockerfiles and view your past dockerfiles
@@ -66,9 +67,10 @@ export default function RecentDocuments() {
 
         <div className="flex flex-wrap gap-4">
           {docs.map((doc) => (
-            <div
+            <Link
               key={doc.id}
-              className="bg-gray-800/70 border border-gray-700/50 rounded-xl p-4 w-44 flex flex-col gap-2 hover:border-gray-600 transition-colors cursor-pointer"
+              href={`/results/${doc.id}`}
+              className="bg-gray-800/70 border border-gray-700/50 rounded-xl p-4 w-44 flex flex-col gap-2 hover:border-gray-600 transition-colors"
             >
               <div className="flex items-start justify-between">
                 {/* File icon */}
@@ -98,7 +100,7 @@ export default function RecentDocuments() {
                   {timeAgo(doc.createdAt)}
                 </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
