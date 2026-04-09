@@ -1,10 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import Toast from "./Toast";
 
 interface FileUploaderProps {
   onUpload: (content: string, fileName: string) => void;
   isLoading: boolean;
+}
+
+function isValidDockerfile(content: string): boolean {
+  const lines = content.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+  return lines.some((l) => /^FROM\s+/i.test(l));
 }
 
 export default function FileUploader({
@@ -13,6 +19,7 @@ export default function FileUploader({
 }: FileUploaderProps) {
   const [dragActive, setDragActive] = useState(false);
   const [text, setText] = useState("");
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -41,7 +48,7 @@ export default function FileUploader({
         };
         reader.readAsText(file);
       } else {
-        alert("Please upload a Dockerfile");
+        setToastMessage("Invalid file — Dockerfiles only.");
       }
     }
   };
@@ -65,13 +72,22 @@ export default function FileUploader({
   };
 
   const handleAnalyzeText = () => {
-    if (text.trim()) {
-      onUpload(text, "Dockerfile");
+    if (!text.trim()) return;
+    if (!isValidDockerfile(text)) {
+      setToastMessage("Invalid argument — please paste a valid Dockerfile.");
+      return;
     }
+    onUpload(text, "Dockerfile");
   };
 
   return (
     <div className="space-y-6">
+      {toastMessage && (
+        <Toast
+          message={toastMessage}
+          onClose={() => setToastMessage(null)}
+        />
+      )}
       <div
         className={`relative border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
           dragActive
