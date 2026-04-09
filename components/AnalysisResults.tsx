@@ -1,7 +1,7 @@
 "use client";
 
 import { AnalysisReport, RuleViolation, Severity, RuleCategory, getCategoryName } from "@/lib/api";
-import { categoryBgColors } from "@/lib/utils";
+import { getScoreBannerBg } from "@/lib/utils";
 import RuleCard from "./RuleCard";
 import CategoryScore from "./CategoryScore";
 
@@ -16,7 +16,7 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
   return (
     <div className="space-y-8">
       {/* Overall Score */}
-      <div className={`rounded-lg p-8 text-white bg-gradient-to-r ${categoryBgColors[result.scoreBreakdown.security >= 70 ? "Security" : "Performance"]}`}>
+      <div className={`rounded-lg p-8 text-white ${getScoreBannerBg(result.overallScore)}`}>
         <div>
           <p className="text-sm font-medium opacity-90">Overall Score</p>
           <p className="text-6xl font-bold mt-4 mb-2">{result.overallScore}</p>

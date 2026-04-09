@@ -40,6 +40,13 @@ export function getScoreBgColor(score: number): string {
   return "bg-red-50";
 }
 
+export function getScoreBannerBg(score: number): string {
+  if (score >= 90) return "bg-green-600";
+  if (score >= 80) return "bg-green-400";
+  if (score >= 70) return "bg-orange-400";
+  return "bg-red-600";
+}
+
 export function formatDate(date: string): string {
   return new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
