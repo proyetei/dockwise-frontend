@@ -66,7 +66,7 @@ export default function RecentDocuments() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 p-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12">
       <div className="bg-gray-900/60 border border-gray-700/50 rounded-xl p-6">
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-white font-semibold text-lg">Recent Documents</h2>

@@ -38,11 +38,11 @@ export default function Home() {
         {!result ? (
           <>
             {/* Hero Section */}
-            <div className="text-center mb-12 animate-fade-in">
-              <h2 className="text-4xl font-bold text-gray-900 dark:text-blue-200 mb-4">
+            <div className="text-center mb-12 mt-12 animate-fade-in">
+              <h2 className="text-4xl font-bold bg-linear-to-r from-blue-300 to-pink-400 bg-clip-text text-transparent mb-4">
                 Stop shipping lazy Dockerfiles
               </h2>
-              <p className="text-l text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+              <p className="text-l text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mt-16 mb-16">
                 Get actionable insights on security, performance, size, and
                 maintainability. Dockwise runs 15 battle-tested rules against your Dockerfile, catching bloat, security gaps, and inefficiencies before they hit production.
               </p>
@@ -55,44 +55,43 @@ export default function Home() {
               </div>
             )}
 
-            {/* Upload Section */}
-            <div className="animate-fade-in-up animation-delay-100 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
-              <FileUploader onUpload={handleUpload} isLoading={isLoading} />
-            </div>
+            
 
             {/* Features */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 mb-16">
               {[
                 {
                   title: "Security",
                   icon: "🔒",
                   description:
-                    "Detect vulnerabilities and security best practices",
+                    "Catch risky patterns before they reach production such as running as root, using latest tags, exposing unnecessary ports, and missing image digest pinning.",
                   delay: "animation-delay-200",
                 },
                 {
                   title: "Performance",
                   icon: "⚡",
                   description:
-                    "Optimize image build times and runtime efficiency",
+                    "Speed up builds by identifying inefficient layer ordering, missing build caches, and suboptimal RUN instruction grouping that adds unnecessary rebuild time.",
                   delay: "animation-delay-300",
                 },
                 {
                   title: "Size",
                   icon: "📦",
-                  description: "Reduce image size and storage overhead",
+                  description:
+                    "Shrink your final image by flagging bloated base images, leftover package caches, unnecessary dev dependencies, and missed multi-stage build opportunities.",
                   delay: "animation-delay-400",
                 },
                 {
                   title: "Maintainability",
                   icon: "🔧",
-                  description: "Follow Docker best practices and standards",
+                  description:
+                    "Keep Dockerfiles readable and team-friendly. Enforcing pinned versions, consistent formatting, clear LABEL metadata, and well-structured COPY instructions.",
                   delay: "animation-delay-500",
                 },
               ].map((feature) => (
                 <div
                   key={feature.title}
-                  className={`animate-fade-in-up ${feature.delay} bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700`}
+                  className={`animate-fade-in-up ${feature.delay} bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(96,165,250,0.5)] hover:border-blue-400`}
                 >
                   <p className="text-4xl mb-3">{feature.icon}</p>
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
@@ -103,6 +102,10 @@ export default function Home() {
                   </p>
                 </div>
               ))}
+            </div>
+            {/* Upload Section */}
+            <div className="animate-fade-in-up animation-delay-100 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+              <FileUploader onUpload={handleUpload} isLoading={isLoading} />
             </div>
             <RecentDocuments />
           </>
