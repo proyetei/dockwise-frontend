@@ -199,6 +199,13 @@ class DockwiseAPI {
     const response = await this.client.get<AnalysisReport>(`/api/analysis/${id}`);
     return response.data;
   }
+
+  async getFixedDockerfile(id: string): Promise<{ fixedDockerfile: string }> {
+    const response = await this.client.post<{ fixedDockerfile: string }>(
+      `/api/analysis/${id}/fix`
+    );
+    return response.data;
+  }
 }
 
 export default new DockwiseAPI();

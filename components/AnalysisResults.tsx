@@ -4,6 +4,7 @@ import { AnalysisReport, RuleViolation, Severity, RuleCategory, getCategoryName 
 import { getScoreBannerBg } from "@/lib/utils";
 import RuleCard from "./RuleCard";
 import CategoryScore from "./CategoryScore";
+import GetFixedDockerfile from "./GetFixedDockerfile";
 
 interface AnalysisResultsProps {
   result: AnalysisReport;
@@ -37,6 +38,9 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
           ))}
         </div>
       </div>
+
+      {/* Get Fixed Dockerfile */}
+      <GetFixedDockerfile analysisId={result.id} />
 
       {/* Violations Summary */}
       {(criticalViolations.length > 0 || warningViolations.length > 0) && (

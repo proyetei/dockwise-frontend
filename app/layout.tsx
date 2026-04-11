@@ -7,9 +7,9 @@ import AuthButton from "@/components/AuthButton";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Dockwise | Dockerfile Analysis Engine",
+  title: "Stack Audit | DevOps Developer Toolbox",
   description:
-    "Analyze and optimize your Dockerfiles with intelligent security, performance, and maintainability scoring.",
+    "DevOps developer toolbox for streamlining workflows and auditing config files",
 };
 
 export const viewport: Viewport = {
@@ -30,12 +30,12 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} bg-gray-50 dark:bg-gray-900`}>
         <Providers>
-          <nav className="bg-gradient-to-b from-blue-600 to-purple-600 dark:from-gray-950 dark:to-gray-900 shadow-sm">
+          <nav className="bg-gray-900 shadow-sm">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-                    Dockwise
+                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    Stack Audit
                   </span>
                 </div>
                 <AuthButton />
@@ -70,7 +70,7 @@ export default function RootLayout({
                 </a>
               </div>
               <p className="text-center text-sm text-gray-200">
-                © Proyetei Reivue  2026 Dockwise
+                © Proyetei Reivue  2026 Stack Audit
               </p>
             </div>
           </footer>

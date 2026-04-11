@@ -5,6 +5,7 @@ import FileUploader from "@/components/FileUploader";
 import AnalysisResults from "@/components/AnalysisResults";
 import api, { AnalysisReport } from "@/lib/api";
 import RecentDocuments from "@/components/RecentDocuments";
+import GetFixedDockerfile from "@/components/GetFixedDockerfile";
 
 export default function Home() {
   const [result, setResult] = useState<AnalysisReport | null>(null);
@@ -40,11 +41,10 @@ export default function Home() {
             {/* Hero Section */}
             <div className="text-center mb-12 mt-12 animate-fade-in">
               <h2 className="text-4xl font-bold bg-linear-to-r from-blue-300 to-pink-400 bg-clip-text text-transparent mb-4">
-                Stop shipping lazy Dockerfiles
+                Stop shipping lazy code.
               </h2>
               <p className="text-l text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mt-16 mb-16">
-                Get actionable insights on security, performance, size, and
-                maintainability. Dockwise runs 15 battle-tested rules against your Dockerfile, catching bloat, security gaps, and inefficiencies before they hit production.
+                A DevOps Toolbox for streamlining workflows and auditing config files (Dockerfile, JSON, Kubernetes YAML) evaluating against 30+ rules, returning per-line annotations and fixed files.
               </p>
             </div>
 
@@ -122,6 +122,11 @@ export default function Home() {
             {/* Results */}
             <div className="animate-fade-in-up animation-delay-100 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
               <AnalysisResults result={result!} />
+            </div>
+
+            {/* Fix */}
+            <div className="animate-fade-in-up animation-delay-200 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+              <GetFixedDockerfile analysisId={result!.id} />
             </div>
           </div>
         )}
